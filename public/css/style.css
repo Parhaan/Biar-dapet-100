@@ -1,0 +1,151 @@
+/* =========================================
+   PARHAN DOODLE UI SYSTEM - MASTER FILE
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap');
+
+:root {
+    --bg-cream: #FFF5E1;
+    --paper-white: #FFFFFF;
+    --ink-black: #2D2D2D;
+    --highlight-teal: #40E0D0;
+    --accent-pink: #FF6B6B;
+    --alert-yellow: #FFD700;
+    --success-green: #90EE90;
+    --border-width: 2px;
+}
+
+body {
+    background-color: var(--bg-cream);
+    font-family: 'Architects Daughter', cursive;
+    color: var(--ink-black);
+    /* Pattern Kertas Titik-titik */
+    background-image: radial-gradient(#d6ccc2 1px, transparent 1px);
+    background-size: 20px 20px;
+    margin: 0;
+    padding-bottom: 50px;
+}
+
+/* --- 1. ANIMASI BACKGROUND (Benda Melayang) --- */
+.doodle-bg-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1; overflow: hidden; pointer-events: none;
+}
+
+.bg-shape {
+    position: absolute; bottom: -100px; opacity: 0;
+    animation: floatUp 15s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.6; }
+    80% { opacity: 0.6; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+.shape-circle { width: 30px; height: 30px; border: 3px solid rgba(64, 224, 208, 0.2); border-radius: 50%; }
+.shape-triangle { width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-bottom: 25px solid rgba(255, 107, 107, 0.2); }
+
+/* --- 2. NAVBAR (Menu Atas) --- */
+.doodle-navbar {
+    background-color: var(--paper-white);
+    border-bottom: 3px solid var(--ink-black);
+    padding: 15px 30px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-radius: 0 0 255px 15px / 0 0 10px 255px; /* Miring dikit bawahnya */
+    box-shadow: 0px 4px 0px rgba(0,0,0,0.1);
+}
+
+.nav-brand { font-size: 1.8rem; font-weight: 900; text-decoration: none; color: var(--ink-black); transform: rotate(-2deg); }
+.nav-brand span { color: var(--accent-pink); }
+.nav-menu { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; align-items: center; }
+.nav-link { text-decoration: none; color: var(--ink-black); font-weight: bold; font-size: 1.1rem; }
+.nav-link:hover { text-decoration: underline; text-decoration-style: wavy; color: var(--highlight-teal); }
+
+/* --- 3. KOMPONEN UMUM --- */
+.page-title {
+    font-weight: 900; font-size: 2.5rem; text-align: center; margin: 30px 0;
+    text-shadow: 3px 3px 0px var(--paper-white);
+}
+
+.highlight-text {
+    background-color: var(--highlight-teal); padding: 0 6px; border-radius: 4px;
+    display: inline-block; transform: rotate(-1deg);
+}
+
+.scribble-line {
+    border-bottom: 3px dashed var(--ink-black); margin: 20px 0; opacity: 0.6; transform: rotate(0.5deg);
+}
+
+/* --- 4. TOMBOL (Button) --- */
+.doodle-btn {
+    background-color: var(--ink-black); color: var(--paper-white); font-weight: bold;
+    border: var(--border-width) solid var(--ink-black); border-radius: 50px;
+    padding: 10px 25px; text-decoration: none; display: inline-block;
+    transition: all 0.2s; box-shadow: 4px 4px 0px rgba(0,0,0,0.2); cursor: pointer;
+}
+.doodle-btn:hover {
+    background-color: var(--paper-white); color: var(--ink-black);
+    transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--ink-black);
+}
+.doodle-btn-primary { background-color: var(--highlight-teal); color: var(--ink-black); }
+.doodle-btn-danger { background-color: var(--accent-pink); color: white; }
+
+/* --- 5. FORM INPUT --- */
+.doodle-input {
+    width: 100%; padding: 12px 20px;
+    border: var(--border-width) solid var(--ink-black);
+    border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px; /* Miring estetik */
+    font-family: inherit; background: var(--paper-white); transition: all 0.2s;
+}
+.doodle-input:focus {
+    outline: none; border-color: var(--highlight-teal);
+    box-shadow: 4px 4px 0px rgba(64, 224, 208, 0.4); transform: scale(1.01);
+}
+.doodle-file-upload {
+    border: 2px dashed var(--ink-black); padding: 20px;
+    background: #f8f9fa; border-radius: 15px; text-align: center;
+}
+
+/* --- 6. KARTU (Card) --- */
+/* A. Kartu Miring (Buat Form / Detail) */
+.doodle-card-wonky {
+    background-color: var(--paper-white); border: var(--border-width) solid var(--ink-black);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    padding: 30px; box-shadow: 6px 6px 0px var(--ink-black);
+}
+
+/* B. Kartu Grid (Buat Dashboard) */
+.doodle-card {
+    background: var(--paper-white); border: 2px solid var(--ink-black);
+    border-radius: 15px; overflow: hidden; box-shadow: 5px 5px 0px var(--ink-black);
+    transition: transform 0.2s; height: 100%;
+}
+.doodle-card:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0px var(--ink-black); }
+.doodle-card-img {
+    width: 100%; height: 180px; object-fit: cover; border-bottom: 2px solid var(--ink-black);
+}
+
+/* --- 7. TABEL (Buat Listing) --- */
+.doodle-table-wrapper {
+    background: var(--paper-white); padding: 15px;
+    border: 2px solid var(--ink-black); border-radius: 10px;
+    box-shadow: 6px 6px 0px var(--ink-black); overflow-x: auto;
+}
+.doodle-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.doodle-table th {
+    background: var(--ink-black); color: white; padding: 15px; text-align: left;
+}
+.doodle-table td {
+    padding: 12px; border-bottom: 2px dashed #ccc; font-weight: bold;
+}
+.doodle-table tr:hover td { background-color: rgba(255, 215, 0, 0.2); }
+
+/* --- 8. ALERT --- */
+.doodle-alert {
+    padding: 15px; border: 2px solid var(--ink-black); font-weight: bold;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.1); transform: rotate(-1deg);
+}
+.alert-success { background-color: var(--success-green); }

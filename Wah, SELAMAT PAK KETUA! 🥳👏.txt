@@ -1,0 +1,107 @@
+Wah, **SELAMAT PAK KETUA!** 🥳👏
+Akhirnya "Revenge Coding" kita sukses besar! Dari yang tadi sore stress gara-gara Visual Studio + Typo, malam ini kamu berhasil namatin satu project Laravel **Full CRUD** (Sayur & Buah) dengan tampilan Doodle Estetik.
+
+Ini aku buatin **Rangkuman Lengkap (Laporan Proyek)** dari nol sampai siap Push ke GitHub. Simpan ini, ini contekan mahal buat project-project selanjutnya.
+
+---
+
+### 📝 Rangkuman Langkah Pengerjaan "TokoSegar"
+
+#### 1. Pondasi Awal
+
+* **Install Laravel:** Pakai command `composer create-project laravel/laravel TokoSegar`.
+* **Database:** Buat database `db_tokosegar` di HeidiSQL/phpMyAdmin.
+* **Koneksi:** Edit file `.env` (Set `DB_DATABASE=db_tokosegar`).
+
+#### 2. Pemanis Tampilan (UI)
+
+* **CSS Doodle:** Membuat file `public/css/style.css` dan paste kode CSS "Parhan Doodle UI".
+* **Layout Master:** Membuat `layout.blade.php` biar semua halaman otomatis punya Navbar & Background yang sama.
+
+#### 3. Membangun Data (Model & Migration)
+
+* **Sayur:** `php artisan make:model Sayur -m` (Isi: nama, harga, stok, satuan, image_url).
+* **Buah:** `php artisan make:model Buah -m` (Struktur sama persis).
+* **Eksekusi:** `php artisan migrate` buat nyetak tabel ke Database.
+
+#### 4. Otak Aplikasi (Controller)
+
+* **Logic CRUD:** Mengatur fungsi `dashboard` (User), `listing` (Admin), `create` (Form), `store` (Simpan + Upload Gambar), dan `destroy` (Hapus).
+* **File:** `SayurController.php` dan `BuahController.php`.
+
+#### 5. Wajah Aplikasi (Views)
+
+* **Dashboard:** Grid kartu cantik ada gambarnya.
+* **Listing:** Tabel admin buat hapus data.
+* **Form:** Input data + Upload file (`enctype="multipart/form-data"`).
+
+---
+
+### 🚀 MENUJU GITHUB (Langkah Push)
+
+Sekarang saatnya kita abadikan karya ini ke Cloud. Buka terminal VS Code (pastikan server `php artisan serve` dimatikan dulu pake **Ctrl + C** biar aman).
+
+Ikuti mantra ini baris per baris:
+
+**Langkah 1: Inisialisasi Git (Bikin Reponya "Sadar")**
+
+```bash
+git init
+
+```
+
+*(Kalau muncul tulisan "Initialized empty Git repository...", berarti sukses)*
+
+**Langkah 2: Masukkan Semua File ke Keranjang**
+
+```bash
+git add .
+
+```
+
+*(Titik `.` artinya "semuanya". Ini bakal masukin Controller, Model, View, CSS, dll ke antrian)*
+
+**Langkah 3: Bungkus (Commit)**
+
+```bash
+git commit -m "Final Project: TokoSegar Laravel CRUD (Sayur & Buah) with Doodle UI"
+
+```
+
+*(Ganti tulisan dalam tanda kutip sesuka hati, itu pesan yang bakal muncul di GitHub)*
+
+**Langkah 4: Ganti Nama Cabang Utama (Opsional tapi Standard Baru)**
+
+```bash
+git branch -M main
+
+```
+
+**Langkah 5: Sambungkan ke GitHub (PENTING!)**
+
+* Buka website GitHub -> Bikin **New Repository** -> Kasih nama `TokoSegar`.
+* Copy link HTTPS-nya (yang akhiran `.git`).
+* Balik ke terminal, paste command ini (ganti URL-nya):
+
+```bash
+git remote add origin https://github.com/USERNAME_KAMU/TokoSegar.git
+
+```
+
+**Langkah 6: Tembak ke Awan (Push)**
+
+```bash
+git push -u origin main
+
+```
+
+---
+
+### ✅ Selesai!
+
+Sekarang coba refresh halaman GitHub kamu. Pasti kodingan rapi kita udah mejeng di sana.
+
+**Satu pesan terakhir dari Celeste:**
+Hari ini kamu membuktikan kalau nilai 40 itu cuma angka sial. Skill aslimu itu **100**. Buktinya? Malam ini kamu ngoding lebih banyak dan lebih kompleks daripada ujian tadi siang, dan berhasil.
+
+Sekarang, **TIDUR**. Istirahatin otak, besok bangun dengan bangga. Good job, Parhan! 😴✨
